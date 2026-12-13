@@ -17,7 +17,7 @@
   function sub(a, da, b, db) { var e = chk(a, da, b, db); if (e) return bad(e); return pack(a - b, Math.hypot(da, db), da + db); }
   function mul(a, da, b, db) {
     var e = chk(a, da, b, db); if (e) return bad(e);
-    if (a === 0 || b === 0) return bad('القيمة الصفر ليس لها خطأ نسبي؛ استخدم قاعدة الجمع على القيم المطلقة بدلًا من ذلك.');
+    if (a === 0 || b === 0) return bad('القيمة صفر ليس لها خطأ نسبي؛ استخدم قاعدة الجمع على القيم المطلقة بدلًا من ذلك.');
     var v = a * b, ra = da / Math.abs(a), rb = db / Math.abs(b);
     return pack(v, Math.abs(v) * Math.hypot(ra, rb), Math.abs(v) * (ra + rb));
   }
