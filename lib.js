@@ -6,8 +6,8 @@
   function fin(x) { return typeof x === 'number' && isFinite(x); }
   function bad(m) { return { ok: false, reason: m }; }
   function chk(a, da, b, db) {
-    if (![a, da, b, db].every(fin)) return 'Every value must be a number.';
-    if (da < 0 || db < 0) return 'An uncertainty cannot be negative.';
+    if (![a, da, b, db].every(fin)) return 'كل قيمة يجب أن تكون رقمًا.';
+    if (da < 0 || db < 0) return 'الخطأ لا يكون سالبًا.';
     return null;
   }
   function pack(value, quad, lin) {
@@ -17,40 +17,40 @@
   function sub(a, da, b, db) { var e = chk(a, da, b, db); if (e) return bad(e); return pack(a - b, Math.hypot(da, db), da + db); }
   function mul(a, da, b, db) {
     var e = chk(a, da, b, db); if (e) return bad(e);
-    if (a === 0 || b === 0) return bad('A zero value has no relative uncertainty; use the addition rule on absolute values instead.');
+    if (a === 0 || b === 0) return bad('القيمة الصفر ليس لها خطأ نسبي؛ استخدم قاعدة الجمع على القيم المطلقة بدلًا من ذلك.');
     var v = a * b, ra = da / Math.abs(a), rb = db / Math.abs(b);
     return pack(v, Math.abs(v) * Math.hypot(ra, rb), Math.abs(v) * (ra + rb));
   }
   function div(a, da, b, db) {
     var e = chk(a, da, b, db); if (e) return bad(e);
-    if (b === 0) return bad('Cannot divide by zero.');
-    if (a === 0) return bad('A zero numerator has no relative uncertainty.');
+    if (b === 0) return bad('لا يمكن القسمة على صفر.');
+    if (a === 0) return bad('البسط الصفري ليس له خطأ نسبي.');
     var v = a / b, ra = da / Math.abs(a), rb = db / Math.abs(b);
     return pack(v, Math.abs(v) * Math.hypot(ra, rb), Math.abs(v) * (ra + rb));
   }
   // x^n, n any real number (x must be positive for non-integer n)
   function power(x, dx, n) {
-    if (![x, dx, n].every(fin)) return bad('Every value must be a number.');
-    if (dx < 0) return bad('An uncertainty cannot be negative.');
-    if (x === 0) return bad('x = 0 has no relative uncertainty.');
-    if (x < 0 && Math.floor(n) !== n) return bad('A negative number needs a whole-number power.');
+    if (![x, dx, n].every(fin)) return bad('كل قيمة يجب أن تكون رقمًا.');
+    if (dx < 0) return bad('الخطأ لا يكون سالبًا.');
+    if (x === 0) return bad('x = 0 ليس له خطأ نسبي.');
+    if (x < 0 && Math.floor(n) !== n) return bad('العدد السالب يحتاج أسًا صحيحًا.');
     var v = Math.pow(x, n), rel = dx / Math.abs(x);
     var u = Math.abs(n) * rel * Math.abs(v);
     return pack(v, u, u);
   }
   function scale(k, x, dx) {
-    if (![k, x, dx].every(fin)) return bad('Every value must be a number.');
-    if (dx < 0) return bad('An uncertainty cannot be negative.');
+    if (![k, x, dx].every(fin)) return bad('كل قيمة يجب أن تكون رقمًا.');
+    if (dx < 0) return bad('الخطأ لا يكون سالبًا.');
     return pack(k * x, Math.abs(k) * dx, Math.abs(k) * dx);
   }
   function percentError(measured, accepted) {
-    if (!fin(measured) || !fin(accepted)) return bad('Both values must be numbers.');
-    if (accepted === 0) return bad('The accepted value cannot be zero.');
+    if (!fin(measured) || !fin(accepted)) return bad('كلتا القيمتين يجب أن تكونا رقمين.');
+    if (accepted === 0) return bad('القيمة المقبولة لا تكون صفرًا.');
     return { ok: true, error: measured - accepted, percent: (measured - accepted) / Math.abs(accepted) * 100, absPercent: Math.abs((measured - accepted) / accepted) * 100 };
   }
   // list of repeated readings -> mean, sample sd, standard error
   function mean(values) {
-    if (!values.length || !values.every(fin)) return bad('Enter at least one numeric reading.');
+    if (!values.length || !values.every(fin)) return bad('أدخل قراءة رقمية واحدة على الأقل.');
     var n = values.length, m = values.reduce(function (s, v) { return s + v; }, 0) / n;
     if (n === 1) return { ok: true, n: 1, mean: m, sd: null, se: null, halfRange: 0 };
     var ss = values.reduce(function (s, v) { return s + (v - m) * (v - m); }, 0);
@@ -59,7 +59,7 @@
   }
   function parseList(str) {
     var parts = String(str).replace(/−/g, '-').split(/[\s,;]+/).filter(function (p) { return p !== ''; }), out = [];
-    for (var i = 0; i < parts.length; i++) { var v = Number(parts[i]); if (!fin(v)) return { ok: false, reason: '"' + parts[i] + '" is not a number.' }; out.push(v); }
+    for (var i = 0; i < parts.length; i++) { var v = Number(parts[i]); if (!fin(v)) return { ok: false, reason: '«' + parts[i] + '» ليس رقمًا.' }; out.push(v); }
     return { ok: true, values: out };
   }
   // round the uncertainty to 1 significant figure (2 if it starts with 1), round the value to match

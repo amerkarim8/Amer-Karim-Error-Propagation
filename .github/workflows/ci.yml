@@ -24,5 +24,6 @@ jobs:
       - name: The page still loads that library
         run: |
           grep -q 'src="lib.js"' index.html
-          grep -q 'Amer Karim' index.html
+          grep -q 'انتشار الخطأ' index.html
+          grep -qE 'Amer Karim|عامر كريم' index.html
           echo "page wiring ok"
